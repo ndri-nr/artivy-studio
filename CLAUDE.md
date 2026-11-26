@@ -20,9 +20,15 @@ per-project `GRADLE_USER_HOME`; it duplicates downloads across Android apps.
 ## Current stacks
 
 - Flutter: `wordle`, `pawdoku`, `stacko`, `pourfect`, `game-center`
-- Native Android: `2048`, `rekta`, `adledger`
-- Rust: `game-center/be`, `artivy-p2p-engine`
+- Native Android: `2048`, `rekta`, `adledger`, `kizuna-gateway/mobile`
+- Rust: `game-center/be`, `artivy-p2p-engine`, `kizuna-gateway/server`
+- SvelteKit (embedded in the Rust server): `kizuna-gateway/web`
 - Static web: `artivy`
+
+`kizuna-gateway/` is the checkout of GitHub repo `ndri-nr/kizuna-sms-gateway`;
+bootstrap.sh maps the directory to that repo name. Its own `CLAUDE.md` holds the
+build, deploy, and signing details (package `id.artivy.kizuna`, alias
+`kizuna-upload`, Keychain service `kizuna-upload-keystore`).
 
 StackO! is Flutter-only. Godot, its export templates, plugins, and generated
 Android host are retired. Its production application ID remains
@@ -39,7 +45,7 @@ flutter test
 flutter build appbundle --release
 ```
 
-Native Android project:
+Native Android project (for Kizuna, run inside `kizuna-gateway/mobile`):
 
 ```sh
 ./gradlew test
@@ -75,6 +81,10 @@ frequency caps, and privacy choices must remain intact.
 An app behavior change that affects collection, storage, analytics, advertising,
 accounts, or deletion also requires reviewing `artivy/games/<slug>/`. Runtime
 URLs omit `games/` because the Pages deploy flattens that directory.
+
+Kizuna's privacy and terms are served by its own server
+(`kizuna-gateway/web/src/routes/privacy` and `terms`, live at
+`kizuna.artivy.id`); `artivy/apps/kizuna/` links to them instead of copying.
 
 The publisher declaration is maintained at `artivy/publisher/app-ads.txt` and
 copied to the `artivy.id` domain root during deployment.

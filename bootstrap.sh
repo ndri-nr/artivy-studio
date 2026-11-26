@@ -24,6 +24,7 @@ repos=(
     artivy
     artivy-p2p-engine
     adledger
+    kizuna-gateway:kizuna-sms-gateway   # directory:GitHub repo when they differ
 )
 
 # Match the transport used to clone artivy-studio. This lets an SSH checkout
@@ -36,7 +37,9 @@ esac
 
 failures=0
 
-for name in "${repos[@]}"; do
+for entry in "${repos[@]}"; do
+    name="${entry%%:*}"
+    repo="${entry#*:}"
     if git -C "$name" rev-parse --git-dir >/dev/null 2>&1; then
         branch="$(git -C "$name" branch --show-current)"
 
@@ -56,7 +59,7 @@ for name in "${repos[@]}"; do
         printf '%-18s FAILED   — exists but is not a git repo\n' "$name" >&2
         failures=$((failures + 1))
     else
-        if git clone "$repo_base/$name.git" "$name"; then
+        if git clone "$repo_base/$repo.git" "$name"; then
             printf '%-18s cloned\n' "$name"
         else
             printf '%-18s FAILED   — clone failed\n' "$name" >&2
@@ -83,7 +86,7 @@ if (( hydrate_dependencies )); then
         fi
     done
 
-    android_projects=(2048 rekta adledger)
+    android_projects=(2048 rekta adledger kizuna-gateway/mobile)
     android_sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
     for name in "${android_projects[@]}"; do
         if [ -x "$name/gradlew" ]; then
@@ -99,7 +102,7 @@ if (( hydrate_dependencies )); then
         fi
     done
 
-    rust_manifests=(game-center/be/Cargo.toml artivy-p2p-engine/Cargo.toml)
+    rust_manifests=(game-center/be/Cargo.toml artivy-p2p-engine/Cargo.toml kizuna-gateway/server/Cargo.toml)
     for manifest in "${rust_manifests[@]}"; do
         if [ -f "$manifest" ]; then
             if cargo fetch --manifest-path "$manifest"; then
@@ -123,7 +126,8 @@ Toolchain these need, none of it installed by this script:
   brew install --cask flutter           # all Flutter apps, including StackO!
   Android SDK (Android Studio)          # 2048 builds with Gradle only, no Flutter
   JDK 21 for Android builds             # /usr/libexec/java_home -v 21
-  Rust stable (rustup.rs)                # game-center/be, artivy-p2p-engine
+  Rust stable (rustup.rs)                # game-center/be, artivy-p2p-engine, kizuna-gateway/server
+  Node >= 22.17 (nvm, see .nvmrc)        # kizuna-gateway/web: npm ci && npm run build
 
 Release signing reads each keystore password from the login Keychain, so a fresh
 machine needs those items restored from your password manager before any release

@@ -17,6 +17,7 @@ own release history.
 | `rekta/` | Rekta | Native Android |
 | `adledger/` | AdLedger | Native Android |
 | `artivy-p2p-engine/` | Multiplayer duel service | Rust |
+| `kizuna-gateway/` | Kizuna SMS gateway (server, portal, phone app) | Rust + SvelteKit + Native Android |
 | `artivy/` | Product/legal website | Static web |
 
 ## Bootstrap a machine
@@ -35,6 +36,9 @@ The script:
 - downloads Flutter, Gradle, and Rust dependencies into shared caches;
 - writes missing native-Android `local.properties` when the standard SDK path
   exists.
+
+`kizuna-gateway/` is cloned from the GitHub repo `kizuna-sms-gateway`; the
+directory name differs on purpose.
 
 Use `./bootstrap.sh --skip-deps` when only repository synchronization is wanted.
 
@@ -61,7 +65,8 @@ with `flutter clean`; do not duplicate or routinely delete the shared caches.
 
 - Flutter and Dart for five client apps
 - Android SDK 36 and Java 17/21 as required by each Gradle project
-- Rust stable for the Artiverse backend and duel service
+- Rust stable for the Artiverse backend, duel service, and Kizuna server
+- Node 22.17+ (nvm) for the Kizuna SvelteKit web, which the server embeds
 - Python 3/Pillow for store artwork utilities
 
 Godot is no longer required. StackO! is a production Flutter app while retaining
@@ -70,6 +75,9 @@ its package ID `id.artivy.stacko` and Play Store signing lineage.
 ## Cross-repository responsibilities
 
 App privacy/terms links and the root `app-ads.txt` are served by `artivy/`.
+Kizuna is the exception: its privacy and terms are served by its own server at
+`https://kizuna.artivy.id/privacy` and `/terms`; `artivy/apps/kizuna/` only
+links to them.
 When telemetry, ads, accounts, storage, or data collection changes in an app,
 update its matching legal page in the same release.
 
