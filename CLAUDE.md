@@ -20,7 +20,7 @@ per-project `GRADLE_USER_HOME`; it duplicates downloads across Android apps.
 ## Current stacks
 
 - Flutter: `wordle`, `pawdoku`, `stacko`, `pourfect`, `game-center`
-- Native Android: `2048`, `rekta`, `adledger`, `kizuna-gateway/mobile`
+- Native Android: `2048`, `rekta`, `adledger`, `folio`, `kizuna-gateway/mobile`
 - Rust: `game-center/be`, `artivy-p2p-engine`, `kizuna-gateway/server`
 - SvelteKit (embedded in the Rust server): `kizuna-gateway/web`
 - Static web: `artivy`

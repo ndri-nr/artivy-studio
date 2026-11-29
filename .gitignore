@@ -12,6 +12,7 @@
 /game-center/
 /artivy-p2p-engine/
 /adledger/
+/folio/
 /kizuna-gateway/
 
 # Shared generated build artifacts configured by workspace-env.sh. Dependency

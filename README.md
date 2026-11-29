@@ -16,6 +16,7 @@ own release history.
 | `2048/` | 2048 | Native Android |
 | `rekta/` | Rekta | Native Android |
 | `adledger/` | AdLedger | Native Android |
+| `folio/` | Folio ebook reader | Native Android (Compose) |
 | `artivy-p2p-engine/` | Multiplayer duel service | Rust |
 | `kizuna-gateway/` | Kizuna SMS gateway (server, portal, phone app) | Rust + SvelteKit + Native Android |
 | `artivy/` | Product/legal website | Static web |

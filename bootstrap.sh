@@ -24,6 +24,7 @@ repos=(
     artivy
     artivy-p2p-engine
     adledger
+    folio
     kizuna-gateway:kizuna-sms-gateway   # directory:GitHub repo when they differ
 )
 
@@ -86,7 +87,7 @@ if (( hydrate_dependencies )); then
         fi
     done
 
-    android_projects=(2048 rekta adledger kizuna-gateway/mobile)
+    android_projects=(2048 rekta adledger folio kizuna-gateway/mobile)
     android_sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
     for name in "${android_projects[@]}"; do
         if [ -x "$name/gradlew" ]; then
